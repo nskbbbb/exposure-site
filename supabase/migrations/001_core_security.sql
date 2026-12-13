@@ -250,3 +250,37 @@ using (
 -- Define and publish an ID-document retention policy before collecting IDs.
 -- Do not enable discovery, dating, messaging, or matching until age separation,
 -- verification, consent, moderation, and legal safeguards have been tested.
+
+-- Seven-day ID proof retention after an administrator approves or rejects.
+-- Storage objects must be deleted through the Storage API, not SQL.
+alter table public.verifications
+  alter column id_proof_object_path drop not null,
+  add column if not exists id_proof_delete_after timestamptz,
+  add column if not exists id_proof_deleted_at timestamptz;
+
+create or replace function public.set_id_proof_retention_deadline()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if old.status = 'pending'
+     and new.status in ('approved', 'rejected') then
+    new.reviewed_at := coalesce(new.reviewed_at, now());
+    new.id_proof_delete_after := new.reviewed_at + interval '7 days';
+  end if;
+  return new;
+end;
+$$;
+
+revoke all on function public.set_id_proof_retention_deadline() from public, anon, authenticated;
+
+drop trigger if exists set_id_proof_retention_deadline on public.verifications;
+create trigger set_id_proof_retention_deadline
+before update of status on public.verifications
+for each row execute function public.set_id_proof_retention_deadline();
+
+comment on column public.verifications.id_proof_delete_after is
+  'Scheduled deletion deadline: seven days after approval or rejection. A scheduled Edge Function must delete the Storage object via the Storage API.';
+comment on column public.verifications.id_proof_deleted_at is
+  'Timestamp when the private Storage object was successfully deleted through the Storage API.';
