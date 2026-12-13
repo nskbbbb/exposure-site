@@ -32,10 +32,12 @@
     .track .icon{font-size:1.8rem}.track h3{font:700 1.2rem Manrope,sans-serif;margin:13px 0 8px}
     .track p{color:var(--muted);line-height:1.65;margin:0}.tag{display:inline-block;margin-top:16px;border-radius:99px;padding:6px 10px;font-size:.75rem;font-weight:700;background:#f7f1ff;color:#7051a2}
     .track.adult .tag{background:#fff0f2;color:#b64c6b}
+    .flames{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px;align-items:center;background:linear-gradient(120deg,#fff0f3,#fff7ed);border:1px solid #f8e0df;border-radius:26px;padding:28px;margin:-28px 0 64px}
+    .flames .mark{font-size:3.5rem;text-align:center}.flames h2{font:800 1.55rem Manrope,sans-serif;margin:0 0 8px}.flames p{color:var(--muted);line-height:1.7;margin:0}
     .safety{border-radius:26px;padding:28px 30px;background:#f4f0fb;margin-bottom:64px}
     .safety h2{font:700 1.25rem Manrope,sans-serif;margin:0 0 8px}.safety p{color:#625c76;line-height:1.7;margin:0}
     footer{border-top:1px solid var(--line);padding:25px 0 36px;color:var(--muted);font-size:.85rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 0}.hero-card{min-height:270px}.tracks{grid-template-columns:1fr}h1{letter-spacing:-2.5px}.shell{padding:0 20px}}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding:48px 0}.hero-card{min-height:270px}.tracks,.flames{grid-template-columns:1fr}.flames .mark{text-align:left}h1{letter-spacing:-2.5px}.shell{padding:0 20px}}
   </style>
 </head>
 <body>
@@ -74,6 +76,13 @@
             <p>Find friends and, if you choose, explore dating with other verified adults in your age group.</p>
             <span class="tag">Friendship + optional dating</span>
           </article>
+        </div>
+      </section>
+      <section class="flames" aria-labelledby="flames-heading">
+        <div class="mark" aria-hidden="true">🔥💘</div>
+        <div>
+          <h2 id="flames-heading">A little FLAMES, too.</h2>
+          <p>Bringing back the classic FLAMES game as a fun extra in the 18+ space: play it with someone after you mutually match, or enjoy the name game on its own. It's just for fun — never a compatibility test.</p>
         </div>
       </section>
       <section class="safety">
