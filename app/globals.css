@@ -52,3 +52,16 @@ footer { border-top:1px solid var(--line); padding:25px 0 36px; color:var(--mute
   h1 { letter-spacing:-2.5px; }
   .badge { display:none; }
 }
+
+/* vnrdates auth page styles */
+.auth-wrap { min-height:100vh; display:grid; place-items:center; padding:32px 20px; background:radial-gradient(circle at top left,#ffe6eb 0,transparent 42%),var(--paper); }
+.auth-card { width:min(100%,500px); background:#fff; border:1px solid var(--line); border-radius:28px; padding:clamp(26px,6vw,44px); box-shadow:0 24px 80px #7a4b5612; }
+.auth-kicker { margin:38px 0 8px; color:#c65e7b; font-size:.8rem; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; }
+.auth-card h1 { font-size:clamp(2.3rem,7vw,3.5rem); letter-spacing:-2px; margin:0 0 12px; }
+.auth-intro { color:var(--muted); line-height:1.7; margin:0 0 24px; }
+.notice { display:grid; gap:7px; padding:16px; border-radius:16px; background:#fff5ed; border:1px solid #f8e4d3; color:#765b4a; font-size:.9rem; line-height:1.6; }
+.notice strong { color:#59402f; }
+.auth-button { width:100%; border:0; border-radius:14px; padding:14px 18px; margin-top:20px; color:#fff; background:#c9c2c5; font-weight:700; cursor:not-allowed; }
+.auth-foot { text-align:center; color:var(--muted); font-size:.9rem; margin:22px 0 18px; }
+.auth-foot a,.back-link { color:#bd5875; font-weight:700; }
+.back-link { display:inline-block; text-decoration:none; font-size:.9rem; }
