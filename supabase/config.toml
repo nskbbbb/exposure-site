@@ -1,0 +1,3 @@
+# Edge Function configuration
+[functions.cleanup-id-proofs]
+verify_jwt = false
