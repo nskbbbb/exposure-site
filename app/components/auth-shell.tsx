@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useState } from "react";
+import type { FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "../../lib/supabase/client";
 
 type AuthShellProps = { mode: "login" | "signup" };
@@ -10,7 +11,6 @@ type AuthShellProps = { mode: "login" | "signup" };
 export function AuthShell({ mode }: AuthShellProps) {
   const isSignup = mode === "signup";
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -51,7 +51,6 @@ export function AuthShell({ mode }: AuthShellProps) {
     }
   }
 
-  const queryError = searchParams.get("error");
   return (
     <main className="auth-wrap">
       <div className="auth-card">
@@ -63,7 +62,6 @@ export function AuthShell({ mode }: AuthShellProps) {
             ? "Create an account with your college or personal email. Student verification is required before community access."
             : "Sign in to continue your student profile and verification."}
         </p>
-        {queryError && <div className="notice" role="alert">Email confirmation did not complete. Please try the link again or sign in.</div>}
         <form onSubmit={submit} className="auth-form">
           <label className="field-label">Email address
             <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
