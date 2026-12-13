@@ -7,7 +7,11 @@ export default function HomePage() {
         <Link className="brand" href="/" aria-label="vnrdates.com home">
           vnrdates<span>.com</span>
         </Link>
-        <span className="badge">Made for the student community</span>
+        <nav style={{ display: "flex", alignItems: "center", gap: 18, fontSize: ".92rem", fontWeight: 700 }}>
+          <Link href="/flames">FLAMES</Link>
+          <Link href="/login">Log in</Link>
+          <Link href="/signup" style={{ background: "#ef6f91", color: "#fff", padding: "10px 16px", borderRadius: 99, textDecoration: "none" }}>Join soon</Link>
+        </nav>
       </header>
 
       <main>
