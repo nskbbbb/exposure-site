@@ -87,16 +87,33 @@ with check (
   and account_status = 'pending'
 );
 
+-- Prevent users from changing server-reviewed fields through the public client.
+create or replace function public.protect_profile_review_fields()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+  if not public.is_vnrdates_admin() then
+    new.age_band := old.age_band;
+    new.verification_status := old.verification_status;
+    new.account_status := old.account_status;
+  end if;
+  new.updated_at := now();
+  return new;
+end;
+$;
+
+drop trigger if exists protect_profile_review_fields on public.profiles;
+create trigger protect_profile_review_fields
+before update on public.profiles
+for each row execute function public.protect_profile_review_fields();
+
 drop policy if exists "Users can edit own basic profile" on public.profiles;
 create policy "Users can edit own basic profile"
 on public.profiles for update to authenticated
 using (id = (select auth.uid()))
-with check (
-  id = (select auth.uid())
-  and age_band is not distinct from (select p.age_band from public.profiles p where p.id = (select auth.uid()))
-  and verification_status = (select p.verification_status from public.profiles p where p.id = (select auth.uid()))
-  and account_status = (select p.account_status from public.profiles p where p.id = (select auth.uid()))
-);
+with check (id = (select auth.uid()));
 
 drop policy if exists "Admin can review profiles" on public.profiles;
 create policy "Admin can review profiles"
