@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+:root {
+  --ink: #25213b;
+  --muted: #716d80;
+  --pink: #ef6f91;
+  --paper: #fffaf7;
+  --line: #f0e5e2;
+  --white: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; }
+a { color: inherit; }
+button, input { font: inherit; }
+.shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.site-header { min-height: 82px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.brand { font:800 1.55rem Manrope,sans-serif; letter-spacing:-1.2px; text-decoration:none; }
+.brand span { color:var(--pink); }
+.badge { font-size:.82rem; color:#9a5266; background:#fff0f2; border:1px solid #f8dce3; padding:8px 13px; border-radius:99px; }
+.hero { padding:76px 0 64px; display:grid; grid-template-columns:1.1fr .9fr; gap:52px; align-items:center; }
+.eyebrow { color:#c65e7b; font-weight:700; font-size:.82rem; letter-spacing:1.7px; text-transform:uppercase; }
+h1 { font:800 clamp(3rem,7vw,5.5rem)/1.02 Manrope,sans-serif; letter-spacing:-4px; margin:18px 0; }
+h1 em { font-style:normal; color:var(--pink); }
+.lead { font-size:1.15rem; line-height:1.75; color:var(--muted); max-width:540px; }
+.hero-art { min-height:340px; border-radius:34px; background:linear-gradient(145deg,#ffe0e7,#ffe9d7); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.orbit { width:235px; height:235px; border-radius:50%; background:#fff9f5; display:grid; place-items:center; box-shadow:0 22px 65px #b85d7040; font-size:5rem; }
+.float { position:absolute; background:#fff; border-radius:18px; padding:13px 17px; box-shadow:0 10px 35px #8f59601c; font-weight:700; }
+.f1 { top:42px; left:22px; transform:rotate(-7deg); }
+.f2 { right:18px; bottom:44px; transform:rotate(6deg); }
+.f3 { right:25px; top:40px; transform:rotate(5deg); }
+.section-title { font:800 1.9rem Manrope,sans-serif; letter-spacing:-.8px; margin:0 0 10px; }
+.section-copy { color:var(--muted); line-height:1.7; margin:0 0 25px; }
+.tracks { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:26px 0 42px; }
+.track { background:var(--white); border:1px solid var(--line); border-radius:24px; padding:27px; }
+.track .icon { font-size:1.8rem; }
+.track h3 { font:700 1.2rem Manrope,sans-serif; margin:13px 0 8px; }
+.track p { color:var(--muted); line-height:1.65; margin:0; }
+.tag { display:inline-block; margin-top:16px; border-radius:99px; padding:6px 10px; font-size:.75rem; font-weight:700; background:#f7f1ff; color:#7051a2; }
+.adult .tag { background:#fff0f2; color:#b64c6b; }
+.flames { display:grid; grid-template-columns:.8fr 1.2fr; gap:22px; align-items:center; background:linear-gradient(120deg,#fff0f3,#fff7ed); border:1px solid #f8e0df; border-radius:26px; padding:28px; margin:0 0 42px; }
+.flames .mark { font-size:3.5rem; text-align:center; }
+.flames h2,.safety h2 { font:800 1.35rem Manrope,sans-serif; margin:0 0 8px; }
+.flames p,.safety p { color:var(--muted); line-height:1.7; margin:0; }
+.safety { border-radius:26px; padding:28px 30px; background:#f4f0fb; margin-bottom:64px; }
+footer { border-top:1px solid var(--line); padding:25px 0 36px; color:var(--muted); font-size:.85rem; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+@media (max-width:760px) {
+  .hero { grid-template-columns:1fr; padding:48px 0; }
+  .hero-art { min-height:270px; }
+  .tracks,.flames { grid-template-columns:1fr; }
+  .flames .mark { text-align:left; }
+  h1 { letter-spacing:-2.5px; }
+  .badge { display:none; }
+}
